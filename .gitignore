@@ -1,0 +1,4 @@
+build/_preview/
+__pycache__/
+*.pyc
+*.bak
