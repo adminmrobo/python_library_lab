@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "python_library_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>实战练习场 — 选择库 · 边学边练的 Python 库</title>
+<meta name="description" content="在四个虚拟营业场所（咖啡店、商城、工厂、客服中心）中，按工作的每个阶段选择 Python 库，并即时查看匹配度、安装量、风险与代码长度的练习场。">
+<meta name="author" content="Ahn Sangsun">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="实战练习场 — 选择库">
+<meta property="og:description" content="在咖啡店、商城、工厂、客服中心为工作选择合适的工具">
+<meta property="og:image" content="../assets/hero/og.jpg">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --panel:#f6f8fa; --panel2:#eef2f6; --rule:#d5dbe2; --text:#16212b; --muted:#5b6874;
+  --stain:#9b3fb5; --gfp:#13733a; --eye:#c9302c; --amber:#a35c00; --info:#1e55c8;
+  --stain-soft:#f6ecfa; --gfp-soft:#e7f5ec; --eye-soft:#fcebea; --amber-soft:#fdf3e1; --info-soft:#e6eefb;
+  --c-doc:#7a3fd6; --c-asst:#c42a6e; --c-fly:#c93030; --c-robo:#0b7a86;
+  --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace; color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 var(--sans)}
+h1,h2,h3,p,li{word-break:keep-all;overflow-wrap:anywhere}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #e0a800;outline-offset:2px;border-radius:4px}
+a{color:var(--info)}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 20px 70px}
+nav.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.93);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+nav.top .in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+nav.top b{font-size:.95rem}
+nav.top a{font-size:.88rem}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.2;margin:14px 0 8px}
+.lead{max-width:74ch;color:#2c3a46}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.tabs button{border:1px solid var(--rule);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:500}
+.tabs button[aria-selected="true"]{background:var(--gfp);border-color:var(--gfp);color:#fff}
+.situ{border:1px solid var(--rule);border-left:4px solid var(--eye);border-radius:0 12px 12px 0;padding:12px 16px;background:var(--eye-soft);margin:12px 0}
+.situ b{color:var(--eye)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.box{border:1px solid var(--rule);border-radius:14px;background:#fff;padding:14px 16px;box-shadow:0 1px 2px rgba(22,33,43,.06)}
+.box h2{font-size:1.02rem;margin:0 0 8px}
+.cond{border:1.5px solid var(--gfp);background:var(--gfp-soft);border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.cond .lab{font-size:.8rem;color:var(--gfp);font-weight:700}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.seg button{border:1px solid #9fd0b2;background:#fff;border-radius:999px;padding:3px 12px;cursor:pointer;font-size:.88rem}
+.seg button[aria-pressed="true"]{background:var(--gfp);color:#fff;border-color:var(--gfp)}
+.step{border:1.5px solid var(--info);background:var(--info-soft);border-radius:12px;padding:10px 12px;margin:8px 0}
+.step .lab{font-size:.8rem;color:var(--info);font-weight:700}
+.step .q{font-weight:500;margin:0 0 4px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{border:1px solid #a9c0ea;background:#fff;border-radius:8px;padding:4px 11px;cursor:pointer;font-family:var(--mono);font-size:.86rem}
+.opts button[aria-pressed="true"]{background:var(--info);color:#fff;border-color:var(--info)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.kpi{border:1px solid var(--rule);border-radius:12px;padding:8px 10px;background:var(--panel)}
+.kpi small{display:block;font-size:.76rem;color:var(--muted)}
+.kpi b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.kpi.g{border-color:#9fd0b2;background:var(--gfp-soft)} .kpi.g b{color:var(--gfp)}
+.kpi.r{border-color:#eab0ad;background:var(--eye-soft)} .kpi.r b{color:var(--eye)}
+svg{display:block;width:100%;height:auto}
+.say{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.say img{width:46px;height:46px;border-radius:10px;border:2px solid var(--c);object-fit:cover;object-position:50% 12%;background:#fff;flex:0 0 auto}
+.say div{border:1.5px solid var(--c);border-radius:12px;padding:4px 12px 6px;background:#fff;font-size:.93rem;line-height:1.6}
+.say b{display:block;font-size:.74rem;color:var(--c)}
+.missions{margin:12px 0 0;padding:0;list-style:none}
+.missions li{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--rule);border-radius:10px;margin:6px 0;background:#fff}
+.missions .st{flex:0 0 auto;font-size:.78rem;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--panel2);color:var(--muted)}
+.missions li.ok{border-color:var(--gfp);background:var(--gfp-soft)}
+.missions li.ok .st{background:var(--gfp);color:#fff}
+.why{font-size:.86rem;color:#2c3a46;margin:6px 0 0;padding:6px 10px;border-radius:8px;background:var(--amber-soft)}
+.back{font-size:.9rem;margin:10px 0 0}
+.wrapup{border:1px solid var(--rule);border-radius:14px;padding:14px 18px;margin:22px 0;background:var(--panel)}
+footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--rule);font-size:.84rem;color:var(--muted)}
+@media (max-width:900px){ .grid{grid-template-columns:1fr} }
+@media (max-width:520px){ .kpis{grid-template-columns:1fr 1fr} .wrap{padding:14px 14px 60px} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} }
+</style>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix --><!-- lab-kg:head -->
+<meta name="citation_title" content="实战练习场 — 选择库 · 边学边练的 Python 库">
+<meta name="dc.title" content="实战练习场 — 选择库 · 边学边练的 Python 库">
+<meta name="dc.date" content="2026-11-29">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="python_library_lab">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<nav class="top"><div class="in"><b>实战练习场</b><a href="../index.html">← 边学边练的 Python 库</a><a href="../index.html#atlas">附录图鉴</a></div></nav>
+<div class="wrap">
+  <p style="margin:8px 0 0;color:var(--muted);font-size:.86rem">最后一章 · 实战练习场</p>
+  <h1>看工作选工具</h1>
+  <p class="lead">在四个虚拟营业场所中，每个工作阶段都要选择库。每次选择后，成绩单与图示都会即时变化。绿色框是<b>营业场所的情况</b>（你无法改变的条件），蓝色框是<b>你的决定</b>。正确答案不止一个，情况变化时，好工具也会随之改变。</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="scene"></div>
+  <div class="wrapup">
+    <h2 style="margin:0 0 6px;font-size:1.05rem">四个营业场所共同提出的问题</h2>
+    <p style="margin:0">四个地方都是"这个情况下合适的工具"胜出，而不是"最有名的工具"。这个实验室的目标，就是挑选安装少、维护还活着、并且任务和规模匹配的工具。如果让 AI 推荐工具，请像现在这样一起说明情况（数据大小、运行环境、是否需要画面），并按这个标准重新检查它的回答。</p>
+    <p class="why" style="margin-top:10px">本练习场的分数（适合度、代码行数等）是为教学简化设定的示例值。在实际项目中，还要一并考虑团队经验、安全规定和成本。</p>
+  </div>
+  <!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">将本页出现的概念、方法、生物对应、主张与开放问题汇总在一处。可搜索，点击条目查看邻接关系，并通过"查看正文"返回对应章节。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">将知识索引连同出处导出为文件。可用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV），以及合并多页的 kg.json。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "practice/index", "nodes": [{"id": "lab:concept/practice-room", "type": "Concept", "label": {"ko": "실전 연습장", "en": "practice-room", "zh": "实战练习场"}, "page": "practice/index", "anchor": "#tabs", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "가상 사업장에서 일의 단계마다 라이브러리를 직접 골라 보며 선택 감각을 익히는 연습 공간이다.", "zh": "在虚拟业务场景中，为工作的每个阶段亲自挑选库，从而培养选择感觉的练习空间。"}}, {"id": "lab:term/library", "type": "Term", "label": {"ko": "라이브러리", "en": "library", "zh": "库"}, "page": "practice/index", "anchor": "#tabs", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "일의 각 단계에서 고르게 되는 파이썬 도구 묶음이다.", "zh": "在工作的各个阶段需要挑选的一组 Python 工具。"}}, {"id": "lab:concept/tool", "type": "Concept", "label": {"ko": "도구", "en": "tool", "zh": "工具"}, "page": "practice/index", "anchor": "#scene", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "사업장의 일을 해결하기 위해 고르는 수단으로, 가장 유명한 것이 아니라 사정에 맞는 것이 좋다.", "zh": "为解决业务场景中的问题而选的手段，最好选适合具体情况的，而不是最有名的。"}}, {"id": "lab:concept/data", "type": "Concept", "label": {"ko": "데이터", "en": "data", "zh": "数据"}, "page": "practice/index", "anchor": "#scene", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "도구 선택의 사정을 이루는 조건의 하나로, 그 크기를 함께 따져야 한다.", "zh": "构成工具选择背景的条件之一，需要一并考虑它的大小。"}}, {"id": "lab:metric/cost", "type": "Metric", "label": {"ko": "비용", "en": "cost", "zh": "成本"}, "page": "practice/index", "anchor": "#scene", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "실제 프로젝트에서 팀의 경험, 보안 규정과 함께 도구를 고를 때 따지는 기준이다.", "zh": "在真实项目中，与团队经验、安全规定一起，选工具时要权衡的标准。"}}, {"id": "lab:term/score-function", "type": "Term", "label": {"ko": "점수", "en": "score", "zh": "分数"}, "page": "practice/index", "anchor": "#scene", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "적합도·줄 수 등으로 도구 선택의 결과를 보여 주는 교육용 예시값이다.", "zh": "以适配度、行数等形式展示工具选择结果的教学示例值。"}}, {"id": "lab:concept/site-conditions", "type": "Concept", "label": {"ko": "사업장 사정", "en": "site-conditions", "zh": "业务场景的情况"}, "page": "practice/index", "anchor": "#scene", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "데이터 크기, 실행 환경, 화면 필요 여부처럼 내가 바꿀 수 없는 조건이다.", "zh": "数据规模、运行环境、是否需要界面等，我无法改变的条件。"}}, {"id": "lab:concept/selection-criteria", "type": "Concept", "label": {"ko": "도구 선택 기준", "en": "tool-selection-criteria", "zh": "工具选择标准"}, "page": "practice/index", "anchor": "#scene", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "설치가 적고, 관리가 살아 있고, 할 일과 크기가 맞는 도구를 고르는 기준이다.", "zh": "选择安装少、维护活跃、与任务和规模相匹配的工具的标准。"}}, {"id": "lab:method/ai-recommendation-check", "type": "Method", "label": {"ko": "AI 추천 따져 보기", "en": "verify-ai-recommendation", "zh": "审视 AI 的推荐"}, "page": "practice/index", "anchor": "#scene", "level": 2, "status": "known", "confidence": "low", "coverage": "explained", "domain": ["ml"], "match": [], "auto": "llmkg-2026-11-29", "definition": {"ko": "AI에게 사정을 함께 알려 주고, 받은 답을 선택 기준으로 다시 따져 보는 방법이다.", "zh": "把具体情况一并告诉 AI，再按选择标准重新审视它给出的答案的方法。"}}], "edges": [{"s": "lab:concept/practice-room", "p": "lab:prerequisiteOf", "o": "lab:concept/selection-criteria", "anchor": "#tabs", "confidence": "low"}, {"s": "lab:term/library", "p": "lab:partOf", "o": "lab:concept/tool", "anchor": "#tabs", "confidence": "low"}, {"s": "lab:concept/site-conditions", "p": "lab:prerequisiteOf", "o": "lab:concept/selection-criteria", "anchor": "#scene", "confidence": "low"}, {"s": "lab:concept/data", "p": "lab:partOf", "o": "lab:concept/site-conditions", "anchor": "#scene", "confidence": "low"}, {"s": "lab:metric/cost", "p": "lab:partOf", "o": "lab:concept/selection-criteria", "anchor": "#scene", "confidence": "low"}, {"s": "lab:concept/selection-criteria", "p": "lab:prerequisiteOf", "o": "lab:method/ai-recommendation-check", "anchor": "#scene", "confidence": "low"}, {"s": "lab:term/score-function", "p": "lab:evaluatedBy", "o": "lab:concept/tool", "anchor": "#scene", "confidence": "low"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"실전 연습장 — 라이브러리 고르기 · 해 보면서 배우는 파이썬 라이브러리","schema:dateCreated":"2026-11-29","schema:version":"1.1","dct:isPartOf":"python_library_lab","schema:about":[{"@id":"lab:concept/practice-room"},{"@id":"lab:term/library"},{"@id":"lab:concept/tool"},{"@id":"lab:concept/data"},{"@id":"lab:metric/cost"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/practice-room","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"실전 연습장","@language":"ko"},{"@value":"practice-room","@language":"en"}],"skos:definition":[{"@value":"가상 사업장에서 일의 단계마다 라이브러리를 직접 골라 보며 선택 감각을 익히는 연습 공간이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#tabs","lab:prerequisiteOf":[{"@id":"lab:concept/selection-criteria"}]},{"@id":"lab:term/library","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"라이브러리","@language":"ko"},{"@value":"library","@language":"en"}],"skos:definition":[{"@value":"일의 각 단계에서 고르게 되는 파이썬 도구 묶음이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#tabs","lab:partOf":[{"@id":"lab:concept/tool"}]},{"@id":"lab:concept/tool","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"도구","@language":"ko"},{"@value":"tool","@language":"en"}],"skos:definition":[{"@value":"사업장의 일을 해결하기 위해 고르는 수단으로, 가장 유명한 것이 아니라 사정에 맞는 것이 좋다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#scene"},{"@id":"lab:concept/data","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"데이터","@language":"ko"},{"@value":"data","@language":"en"}],"skos:definition":[{"@value":"도구 선택의 사정을 이루는 조건의 하나로, 그 크기를 함께 따져야 한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#scene","lab:partOf":[{"@id":"lab:concept/site-conditions"}]},{"@id":"lab:metric/cost","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"비용","@language":"ko"},{"@value":"cost","@language":"en"}],"skos:definition":[{"@value":"실제 프로젝트에서 팀의 경험, 보안 규정과 함께 도구를 고를 때 따지는 기준이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#scene","lab:partOf":[{"@id":"lab:concept/selection-criteria"}]},{"@id":"lab:term/score-function","@type":["lab:Term","skos:Concept"],"skos:prefLabel":[{"@value":"점수","@language":"ko"},{"@value":"score","@language":"en"}],"skos:definition":[{"@value":"적합도·줄 수 등으로 도구 선택의 결과를 보여 주는 교육용 예시값이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#scene","lab:evaluatedBy":[{"@id":"lab:concept/tool"}]},{"@id":"lab:concept/site-conditions","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"사업장 사정","@language":"ko"},{"@value":"site-conditions","@language":"en"}],"skos:definition":[{"@value":"데이터 크기, 실행 환경, 화면 필요 여부처럼 내가 바꿀 수 없는 조건이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#scene","lab:prerequisiteOf":[{"@id":"lab:concept/selection-criteria"}]},{"@id":"lab:concept/selection-criteria","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"도구 선택 기준","@language":"ko"},{"@value":"tool-selection-criteria","@language":"en"}],"skos:definition":[{"@value":"설치가 적고, 관리가 살아 있고, 할 일과 크기가 맞는 도구를 고르는 기준이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#scene","lab:prerequisiteOf":[{"@id":"lab:method/ai-recommendation-check"}]},{"@id":"lab:method/ai-recommendation-check","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"AI 추천 따져 보기","@language":"ko"},{"@value":"verify-ai-recommendation","@language":"en"}],"skos:definition":[{"@value":"AI에게 사정을 함께 알려 주고, 받은 답을 선택 기준으로 다시 따져 보는 방법이다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"low","lab:coverage":"explained","lab:page":"practice/index","lab:anchor":"#scene"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "实战练习场 — 选择库 · 边学边练的 Python 库", "number": "01", "series": "python_library_lab", "date": "2026-11-29", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/practice-room", "lab:term/library", "lab:concept/tool", "lab:concept/data", "lab:metric/cost"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/python_library_lab/practice/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). python_library_lab.", "title_ko": "실전 연습장 — 라이브러리 고르기 · 해 보면서 배우는 파이썬 라이브러리", "suggestedCitation_ko": "안상선 (2026). python_library_lab.", "language": ["zh"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>文字 · <b>Ahn Sangsun</b> (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · M-Robo 公司 CEO<br>实验室角色的名字、设定和插图版权归 Ahn Sangsun 所有，未经许可不得使用。算盘宝的台词只是比喻，不构成投资建议。</footer>
+</div>
+<script>
+(function(){
+"use strict";
+/* fit: 사정(조건)별 적합도 2=가장 알맞음 1=되긴 함 0=맞지 않음.  risk: 고르면 경고.  pip: 설치 필요 여부.  ln: 대략 코드 줄 수(교육용 예시값) */
+var SCENES=[
+ {id:"cafe", name:"Koi 咖啡店", icon:"☕",
+  situ:"每天晚上收银台都会输出销售记录（CSV）。店长希望拿到按菜单汇总的合计和每周图表，并保存为 Excel 文件。",
+  cond:{label:"每日销售记录的大小", opts:["几百行（小店）","几千万行（总部所有分店）"]},
+  steps:[
+   {q:"① 读取销售记录表并按菜单汇总", opts:[
+     {lib:"pandas",fit:[2,1],pip:1,ln:4,why:"读表和 groupby 汇总只需一两行。表非常大时可能会变慢。",card:"pandas"},
+     {lib:"Polars",fit:[1,2],pip:1,ln:5,why:"处理大表很快，但对小店来说只会增加要学的东西。",card:"polars"},
+     {lib:"csv",fit:[1,0],pip:0,ln:12,why:"不需要安装，但汇总要自己写，代码会变长，也不适合大文件。",card:"csv"},
+     {lib:"Pillow",fit:[0,0],pip:1,ln:0,why:"这是绘图工具，和读表无关。",card:"pillow"}]},
+   {q:"② 每周销售图表", opts:[
+     {lib:"matplotlib",fit:[2,2],pip:1,ln:6,why:"很适合作为固定图片粘贴到 Excel 中。",card:"matplotlib"},
+     {lib:"Plotly",fit:[1,1],pip:1,ln:4,why:"这是动态图，要粘贴到 Excel 还需要图片保存工具（kaleido）。",card:"plotly"},
+     {lib:"seaborn",fit:[1,1],pip:1,ln:4,why:"适合画分布图，但简单趋势用 matplotlib 就足够了。",card:"seaborn"}]},
+   {q:"③ 导出为 Excel 文件", opts:[
+     {lib:"openpyxl",fit:[2,2],pip:1,ln:8,why:"能处理单元格、格式乃至公式。",card:"openpyxl"},
+     {lib:"xlrd",fit:[0,0],pip:1,ln:0,risk:"xlrd 只能\"读取\"旧版 xls，不能创建新的 Excel 文件。",why:"只读，无法创建。"},
+     {lib:"csv",fit:[1,1],pip:0,ln:4,why:"能在 Excel 中打开，但不能加入格式和图表。",card:"csv"}]}
+  ],
+  back:[["pandas","pandas"],["polars","Polars"],["matplotlib","matplotlib"],["openpyxl","openpyxl"]]},
+ {id:"shop", name:"电商价格调查", icon:"🛒",
+  situ:"每天早上收集三家竞争电商的商品价格，并按日期累积保存。（只针对使用条款和 robots.txt 允许抓取的网站。）",
+  cond:{label:"价格在页面上出现的方式", opts:["原样包含在最初收到的 HTML 中","由浏览器中的脚本稍后绘制"]},
+  steps:[
+   {q:"① 获取页面", opts:[
+     {lib:"requests",fit:[2,0],pip:1,ln:3,why:"直接获取 HTML 文本。由脚本稍后绘制的价格不在收到的文本里。",card:"requests"},
+     {lib:"Playwright",fit:[1,2],pip:1,ln:8,why:"真正操作浏览器，读取执行脚本后的画面。安装较重，速度也慢。"},
+     {lib:"socket",fit:[0,0],pip:0,ln:30,why:"这是最底层的通信方式，用来获取网页未免太费力。"}]},
+   {q:"② 只提取价格文字", opts:[
+     {lib:"BeautifulSoup",fit:[2,2],pip:1,ln:5,why:"通过标签和 class 找到需要的位置。",card:"bs4"},
+     {lib:"re",fit:[1,1],pip:0,ln:3,risk:"仅用正则表达式切割 HTML，页面结构稍有变化就会悄悄取到错误的值。",why:"可以用，但不了解 HTML 结构，只看文字的样子。",card:"re"},
+     {lib:"json",fit:[0,0],pip:0,ln:0,why:"只有页面是 JSON 时才适用，普通 HTML 不适用。",card:"json"}]},
+   {q:"③ 按日期累积保存", opts:[
+     {lib:"sqlite3",fit:[2,2],pip:0,ln:6,why:"无需安装，可以存进一个文件，还能按条件搜索。",card:"sqlite3"},
+     {lib:"csv",fit:[1,1],pip:0,ln:4,why:"能存，但随着日子增加，查找会越来越慢。",card:"csv"},
+     {lib:"pickle",fit:[0,0],pip:0,ln:3,risk:"pickle 文件其他程序读不了，打开别人给的 pickle 也有风险。",why:"只能用于 Python 保存，不适合共享和检索。"}]}
+  ],
+  back:[["requests","requests"],["bs4","BeautifulSoup"],["sqlite3","sqlite3"],["re","re"]]},
+ {id:"factory", name:"电池工厂检验", icon:"🏭",
+  situ:"检验摄像头拍摄零件照片。想数出照片中的零件，并根据测量值预测次品。",
+  cond:{label:"对照片要做的事", opts:["只调整大小并转为黑白","找出轮廓并数零件数量"]},
+  steps:[
+   {q:"① 处理照片", opts:[
+     {lib:"Pillow",fit:[2,1],pip:1,ln:3,why:"调整大小、转黑白很轻快，也够用。但几乎没有找轮廓的功能。",card:"pillow"},
+     {lib:"OpenCV",fit:[1,2],pip:1,ln:6,why:"擅长找轮廓和物体。只是调整大小的话略显笨重。",card:"opencv"},
+     {lib:"soundfile",fit:[0,0],pip:1,ln:0,why:"这是处理声音文件的工具。",card:"soundfile"}]},
+   {q:"② 用测量值预测次品", opts:[
+     {lib:"scikit-learn",fit:[2,2],pip:1,ln:6,why:"划分、学习、打分都在一个框架里完成。很适合作为第一个模型。",card:"sklearn_split"},
+     {lib:"XGBoost",fit:[2,2],pip:1,ln:6,why:"在表格数据上准确率较高。请与 scikit-learn 基线比较后再使用。",card:"xgboost"},
+     {lib:"PyTorch",fit:[1,1],pip:1,ln:30,why:"它是神经网络的材料，处理表格数据的若干列时比较费力。直接学习照片时很强。",card:"torch"},
+     {lib:"SymPy",fit:[0,0],pip:1,ln:0,why:"它是符号式求解工具，不适合用来预测。",card:"sympy"}]},
+   {q:"③ 检查模型分数", opts:[
+     {lib:"train_test_split",fit:[2,2],pip:1,ln:2,why:"单独分出测试数据，用从未见过的数据来打分。",card:"sklearn_split"},
+     {lib:"用学过的数据打分",fit:[0,0],pip:0,ln:1,risk:"用学过的数据打分，分数会虚高（准确率 1.0 的陷阱）。",why:"相当于提前看了考题再去考试。"}]}
+  ],
+  back:[["pillow","Pillow"],["opencv","OpenCV"],["sklearn_split","划分"],["xgboost","XGBoost"]]},
+ {id:"center", name:"客服中心", icon:"🎧",
+  situ:"每天有几千条咨询留言进来。想统计常见词语，并把分类结果开放给公司内其他程序和同事。",
+  cond:{label:"结果的使用者", opts:["公司内其他程序（自动连接）","不懂编程的同事（直接点击）"]},
+  steps:[
+   {q:"① 整理咨询留言", opts:[
+     {lib:"collections",fit:[2,2],pip:0,ln:3,why:"用 Counter 可以直接统计词语个数，无需安装。",card:"collections"},
+     {lib:"NLTK",fit:[1,1],pip:1,ln:5,why:"适合切分英文句子。中文需要另外的分词器。",card:"nltk"},
+     {lib:"Pillow",fit:[0,0],pip:1,ln:0,why:"这是绘图工具。",card:"pillow"}]},
+   {q:"② 检查收到的值", opts:[
+     {lib:"Pydantic",fit:[2,2],pip:1,ln:6,why:"把字数、空值、数据类型的规则写在一处进行检查。",card:"pydantic"},
+     {lib:"不检查直接用",fit:[0,0],pip:0,ln:0,risk:"不做检查的话，空留言或异常过长的留言进来，后面的计算就会出错。",why:"别人发来的值里，一定会混有奇怪的值。"}]},
+   {q:"③ 开放结果", opts:[
+     {lib:"FastAPI",fit:[2,1],pip:1,ln:8,why:"其他程序通过地址发出请求并取走结果。这不是让人点击的画面。",card:"fastapi"},
+     {lib:"Streamlit",fit:[1,2],pip:1,ln:8,why:"能很快做出有按钮和表格的画面，但不适合用来连接程序。",card:"streamlit"},
+     {lib:"schedule",fit:[0,0],pip:1,ln:4,why:"这是定时执行的工具，与\"开放\"结果是不同的工作。",card:"schedule"}]}
+  ],
+  back:[["collections","collections"],["pydantic","Pydantic"],["fastapi","FastAPI"],["streamlit","Streamlit"]]}
+];
+var CH={doc:{n:"博士",c:"var(--c-doc)"},asst:{n:"荷路",c:"var(--c-asst)"},fly:{n:"果蝇研究员",c:"var(--c-fly)"},robo:{n:"算盘宝",c:"var(--c-robo)"}};
+var FACE={doc:{ok:"e10",wait:"e09",no:"e18"},asst:{ok:"e16",wait:"e07",no:"e24"},fly:{ok:"e10",wait:"e07",no:"e16"},robo:{ok:"e12",wait:"e09",no:"e21"}};
+var ST={}; SCENES.forEach(function(s){ ST[s.id]={cond:0,pick:s.steps.map(function(){return -1;}),touched:false,sawRisk:false,m3:[false,false]}; });
+var cur=SCENES[0];
+function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];}); }
+function $(id){ return document.getElementById(id); }
+function score(s,st){
+  var fit=0,max=0,pip=0,risk=[],lines=0,picked=0;
+  s.steps.forEach(function(stp,i){ max+=2; var k=st.pick[i]; if(k<0) return; picked++; var o=stp.opts[k];
+    fit+=o.fit[st.cond]; if(o.pip) pip++; if(o.risk) risk.push(o.risk); lines+=o.ln; });
+  return {fit:Math.round(100*fit/max),pip:pip,risk:risk,lines:lines,picked:picked,all:picked===s.steps.length};
+}
+function bestFor(s,cond){ return s.steps.map(function(stp){ var b=0; stp.opts.forEach(function(o,k){ if(o.fit[cond]>stp.opts[b].fit[cond]||(o.fit[cond]===stp.opts[b].fit[cond]&&o.ln<stp.opts[b].ln&&o.fit[cond]===2)) b=k; }); return b; }); }
+function tabs(){
+  $("tabs").innerHTML=SCENES.map(function(s){ return '<button role="tab" type="button" aria-selected="'+(s===cur)+'" data-id="'+s.id+'">'+s.icon+' '+esc(s.name)+'</button>'; }).join("");
+  Array.prototype.forEach.call($("tabs").children,function(b){ b.addEventListener("click",function(){ open(b.dataset.id,true); }); });
+}
+function open(id,push){
+  cur=SCENES.filter(function(s){return s.id===id;})[0]||SCENES[0];
+  if(push){ try{ history.replaceState(null,"","#"+cur.id); }catch(e){} }
+  tabs(); draw();
+}
+function draw(){
+  var s=cur, st=ST[s.id], r=score(s,st);
+  var h='<div class="situ"><b>情况</b> · '+esc(s.situ)+'</div><div class="grid"><div>'+
+    '<div class="cond"><span class="lab">企业情况（条件）</span><div><b>'+esc(s.cond.label)+'</b></div><div class="seg">'+s.cond.opts.map(function(o,k){ return '<button type="button" data-c="'+k+'" aria-pressed="'+(st.cond===k)+'">'+esc(o)+'</button>'; }).join("")+'</div></div>'+
+    s.steps.map(function(stp,i){ var k=st.pick[i];
+      return '<div class="step"><span class="lab">我的决定 '+(i+1)+'</span><p class="q">'+esc(stp.q)+'</p><div class="opts">'+stp.opts.map(function(o,j){ return '<button type="button" data-s="'+i+'" data-o="'+j+'" aria-pressed="'+(k===j)+'">'+esc(o.lib)+'</button>'; }).join("")+'</div>'+
+        (k>=0?'<p class="why">'+["✗ 不合适","△ 可以用","✓ 合适"][stp.opts[k].fit[st.cond]]+' — '+esc(stp.opts[k].why)+'</p>':'')+'</div>'; }).join("")+
+    '</div><div>'+
+    '<div class="kpis"><div class="kpi '+(r.fit===100?"g":r.fit<50&&r.picked?"r":"")+'"><small>适合度</small><b>'+(r.picked?r.fit+"%":"–")+'</b></div>'+
+      '<div class="kpi"><small>需要安装的包</small><b>'+r.pip+'个</b></div>'+
+      '<div class="kpi '+(r.risk.length?"r":(r.picked?"g":""))+'"><small>风险警告</small><b>'+r.risk.length+'条</b></div>'+
+      '<div class="kpi"><small>大约代码行数</small><b>'+r.lines+'</b></div></div>'+
+    '<div class="box"><h2>我选的流程</h2>'+pipeSVG(s,st)+'</div>'+
+    '<div class="box" style="margin-top:12px"><h2>各步骤适合度 — 我的选择 vs 此情况下的最优</h2>'+barSVG(s,st)+'</div>'+
+    '<div class="box" style="margin-top:12px">'+talk(s,st,r)+'</div>'+
+    '</div></div>'+
+    '<h2 style="font-size:1.05rem;margin:20px 0 4px">任务</h2><ul class="missions">'+missions(s,st,r)+'</ul>'+
+    '<p class="back">回顾学过的地方：'+s.back.map(function(b){ return '<a href="../index.html#'+b[0]+'">'+esc(b[1])+'</a>'; }).join(" · ")+'</p>';
+  $("scene").innerHTML=h;
+  Array.prototype.forEach.call($("scene").querySelectorAll("[data-c]"),function(b){ b.addEventListener("click",function(){ st.cond=+b.dataset.c; st.touched=true; draw(); }); });
+  Array.prototype.forEach.call($("scene").querySelectorAll("[data-s]"),function(b){ b.addEventListener("click",function(){
+    var i=+b.dataset.s, j=+b.dataset.o; st.pick[i]=(st.pick[i]===j?-1:j); st.touched=true;
+    var rr=score(s,st); if(rr.risk.length) st.sawRisk=true;
+    if(rr.all && rr.fit===100) st.m3[st.cond]=true;
+    draw(); }); });
+}
+function pipeSVG(s,st){
+  var n=s.steps.length, W=520, H=150, bw=130, gap=(W-20-bw*n)/(n-1);
+  var col=["#c9302c","#a35c00","#13733a"], soft=["#fcebea","#fdf3e1","#e7f5ec"];
+  var g='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="所选工具的流程图">';
+  s.steps.forEach(function(stp,i){
+    var x=10+i*(bw+gap), k=st.pick[i], o=k>=0?stp.opts[k]:null, f=o?o.fit[st.cond]:-1;
+    g+='<rect x="'+x+'" y="30" width="'+bw+'" height="70" rx="12" fill="'+(o?soft[f]:"#f6f8fa")+'" stroke="'+(o?col[f]:"#d5dbe2")+'" stroke-width="2"'+(o?'':' stroke-dasharray="5 4"')+'/>';
+    g+='<text x="'+(x+bw/2)+'" y="22" text-anchor="middle" font-size="11" fill="#5b6874">步骤 '+(i+1)+'</text>';
+    g+='<text x="'+(x+bw/2)+'" y="62" text-anchor="middle" font-size="13" font-family="IBM Plex Mono,monospace" font-weight="500" fill="#16212b">'+esc(o?o.lib:"（选择）")+'</text>';
+    g+='<text x="'+(x+bw/2)+'" y="84" text-anchor="middle" font-size="12" fill="'+(o?col[f]:"#5b6874")+'">'+(o?["✗ 不合适","△ 可以用","✓ 合适"][f]:"尚未")+'</text>';
+    if(o&&o.risk) g+='<text x="'+(x+bw/2)+'" y="122" text-anchor="middle" font-size="11" fill="#c9302c">⚠ 危险</text>';
+    if(i<n-1) g+='<path d="M'+(x+bw+4)+' 65 L'+(x+bw+gap-6)+' 65" stroke="#16212b" stroke-width="2" marker-end="url(#ah)"/>';
+  });
+  g+='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16212b"/></marker></defs></svg>';
+  return g;
+}
+function barSVG(s,st){
+  var best=bestFor(s,st.cond), n=s.steps.length, W=520, rowH=34, H=30+n*rowH, x0=150, bw=W-x0-60;
+  var g='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="各步骤适合度条形图">';
+  g+='<rect x="'+x0+'" y="6" width="10" height="10" fill="#1e55c8"/><text x="'+(x0+14)+'" y="15" font-size="11">我的选择</text><rect x="'+(x0+80)+'" y="6" width="10" height="10" fill="#d5dbe2"/><text x="'+(x0+94)+'" y="15" font-size="11">最优（满分 2）</text>';
+  s.steps.forEach(function(stp,i){
+    var y=26+i*rowH, k=st.pick[i], mine=k>=0?stp.opts[k].fit[st.cond]:0, b=stp.opts[best[i]].fit[st.cond];
+    g+='<text x="'+(x0-8)+'" y="'+(y+18)+'" text-anchor="end" font-size="11.5" fill="#16212b">步骤 '+(i+1)+' · '+esc(stp.opts[best[i]].lib)+'</text>';
+    g+='<rect x="'+x0+'" y="'+(y+4)+'" width="'+(bw*b/2)+'" height="22" rx="4" fill="#eef2f6" stroke="#d5dbe2"/>';
+    g+='<rect x="'+x0+'" y="'+(y+9)+'" width="'+(bw*mine/2)+'" height="12" rx="3" fill="#1e55c8"/>';
+    g+='<text x="'+(x0+bw*Math.max(mine,0.15)/2+6)+'" y="'+(y+19)+'" font-size="11" fill="#16212b">'+(k>=0?mine+" / 2":"尚未")+'</text>';
+  });
+  return g+'</svg><p class="why" style="background:#f6f8fa">灰色条旁的名称是此情况下最合适的工具。先完成任务再来确认。</p>';
+}
+function say(w,state,t){ return '<div class="say" style="--c:'+CH[w].c+'"><img src="../assets/chars/'+w+'_'+FACE[w][state]+'.webp" alt="" aria-hidden="true"><div><b>'+CH[w].n+'</b>'+esc(t)+'</div></div>'; }
+function talk(s,st,r){
+  if(!r.picked) return say("doc","wait","先读情况，然后每一步各选一个工具。")+say("asst","wait","成绩单上的数字每次选择都会立即变化。")+say("fly","wait","有名的工具不一定都对哦。")+say("robo","wait","哔哔。大的工具最厉害！");
+  var all=r.all, perfect=all&&r.fit===100;
+  return say("doc",perfect?"ok":r.risk.length?"no":"wait", perfect?"在这种情况下，这个组合是合适的。如果能说出理由，就算完成了。": r.risk.length?"有风险警告。请先看成绩单上的红色项目。": all?"都选完了，但还有更合适的工具。请看条形图。":"还有没选的步骤。")+
+    say("asst",perfect?"ok":"wait","适合度 "+r.fit+"%，安装 "+r.pip+"个，大约 "+r.lines+"行。")+
+    say("fly",r.risk.length?"no":"ok", r.risk.length? r.risk[0] : "那改变情况（绿色框）呢？答案还一样吗？")+
+    say("robo",r.pip>=3?"ok":"wait", r.pip>=3?"安装 "+r.pip+"个！越多越强，哔哔！":"安装这么少……是不是太轻了？哔哔。");
+}
+function missions(s,st,r){
+  var m1=r.all&&r.fit===100, m2=st.sawRisk&&r.risk.length===0&&r.picked>0, m3=st.m3[0]&&st.m3[1];
+  function li(ok,t,h){ return '<li class="'+(ok&&st.touched?"ok":"")+'"><span class="st">'+(ok&&st.touched?"通过":"挑战")+'</span><span><b>'+t+'</b><br><small>'+h+'</small></span></li>'; }
+  return li(m1,"任务 1 · 找出最优组合","在当前情况下，请做出适合度 100% 的选择。")+
+    li(m2,"任务 2 · 观察陷阱","请试着做出一次会出现 ⚠ 风险警告的选择，然后改成风险警告为 0 条。")+
+    li(m3,"任务 3 · 情况变了也一样吗？","在绿色框的两种情况下，都请做出适合度 100% 的选择。看看是哪一步发生了变化。");
+}
+var h=(location.hash||"").slice(1);
+open(SCENES.some(function(s){return s.id===h;})?h:SCENES[0].id,false);
+window.addEventListener("hashchange",function(){ var x=location.hash.slice(1); if(x!==cur.id) open(x,false); });
+window.__PRACTICE={SCENES:SCENES,ST:ST,score:score,bestFor:bestFor,open:open};
+})();
+</script>
+<!-- lab-kg:script -->
+<script src="../kg/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
